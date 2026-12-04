@@ -1,0 +1,15 @@
+```
+cmd/
+    api/
+        main.go
+internal/
+    modules/
+        auth/
+            handler.go
+            service.go
+            repository.go
+            dto.go
+            service_test.go
+        users/
+        tasks/
+```

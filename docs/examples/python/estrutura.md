@@ -1,0 +1,17 @@
+```
+src/
+    modules/
+        auth/
+            router.py
+            service.py
+            repository.py
+            schemas.py
+        users/
+        tasks/
+    main.py
+tests/
+    modules/
+        auth/
+        users/
+        tasks/
+```

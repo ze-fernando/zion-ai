@@ -1,0 +1,19 @@
+```
+src/
+    Project.Api/
+        Modules/
+            Auth/
+                AuthController.cs
+                AuthService.cs
+                AuthRepository.cs
+                AuthDtos.cs
+            Users/
+            Tasks/
+        Program.cs
+tests/
+    Project.Tests/
+        Modules/
+            Auth/
+            Users/
+            Tasks/
+```
