@@ -1,6 +1,6 @@
 # Ferramentas e memória dos agentes
 
-O zion-ai instala skills, agentes e extensões no Pi (padrão) e, com `--claude`, no Claude Code. Codex permanece instalado, mas não recebe configuração do zion-ai.
+O zion-ai instala por alvos (`full`, `claude`, `codex`, `agy`, `opencode`, `copilot`, `claude-full`). O `full` configura o Pi com skills, agentes, extensão e o pacote `pi-agy-acp`; os demais alvos recebem só skills, e o `claude-full` acrescenta agentes e `CLAUDE.md`. Sem alvos, `setup.sh` abre um menu.
 
 ## Subagentes no Pi
 
@@ -8,7 +8,7 @@ A extensão [`zion-subagents`](https://github.com/ze-fernando/zion-subagents) (M
 
 ## rtk
 
-O setup executa `rtk init -g --agent pi --auto-patch` (e `rtk init -g --auto-patch` com `--claude`). Use `rtk` nos comandos suportados para reduzir a saída enviada ao modelo. `rtk gain` mostra a economia acumulada.
+O setup executa `rtk init -g --agent pi --auto-patch` no `full` e `rtk init -g --auto-patch` no `claude-full`. Use `rtk` nos comandos suportados para reduzir a saída enviada ao modelo. `rtk gain` mostra a economia acumulada.
 
 ## Impeccable
 

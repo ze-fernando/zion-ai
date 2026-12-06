@@ -75,10 +75,10 @@ backup() {
 
 install() {
   if [ "$assume_yes" = false ]; then
-    sh "$repository_dir/setup.sh" --list
+    sh "$repository_dir/setup.sh" --list full
     confirm 'Reaplicar a instalação do ai-docs conforme o plano?' || return 1
   fi
-  sh "$repository_dir/setup.sh" --force
+  sh "$repository_dir/setup.sh" --install full --yes
 }
 
 main() {
