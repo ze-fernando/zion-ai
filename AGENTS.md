@@ -68,7 +68,7 @@ Siga `docs/models.md`. O nível topo (Astra, Fable, Carbon) nunca é usado sem p
 
 ## Instalação
 
-`sh setup.sh --install [alvos]` instala por alvo (`full`, `claude`, `codex`, `agy`, `opencode`, `copilot`, `claude-full`; sem alvos, abre um menu). O `full` apaga as instalações antigas (ai-docs, Forge) e instala skills, agentes, a extensão `zion-subagents`, o Impeccable, o rtk e o pacote `pi-agy-acp` no Pi; os demais alvos só linkam skills (`claude-full` inclui agentes, `CLAUDE.md` e rtk); `--claude` equivale a `full claude-full`. O OpenCode não é mais apagado. Execute a instalação real somente com autorização explícita do usuário e depois de mostrar o resultado de `sh setup.sh --list`.
+`sh setup.sh --install [alvos]` instala por alvo (`full`, `claude`, `codex`, `agy`, `opencode`, `copilot`, `claude-full`; sem alvos, abre um menu). O `full` apaga as instalações antigas (ai-docs, Forge) e instala skills, agentes, a extensão `zion-subagents`, o Impeccable e o rtk no Pi; os demais alvos só linkam skills (`claude-full` inclui agentes, `CLAUDE.md` e rtk); `--claude` equivale a `full claude-full`. O OpenCode não é mais apagado. Execute a instalação real somente com autorização explícita do usuário e depois de mostrar o resultado de `sh setup.sh --list`.
 
 ## Continuidade de contexto
 

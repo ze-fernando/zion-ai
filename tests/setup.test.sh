@@ -213,7 +213,7 @@ assert_contains "$HOME/.pi/agent/skills/impeccable -> $share/impeccable/.pi/skil
 assert_contains "$HOME/.pi/agent/AGENTS.md -> $repo/AGENTS.md"
 assert_contains "$HOME/.pi/agent/extensions/zion-subagents -> $share/zion-subagents"
 assert_contains 'zion-subagents'
-assert_contains 'pi install npm:pi-agy-acp@0.2.9'
+assert_not_contains 'pi install'
 assert_contains 'rtk init -g --agent pi --auto-patch'
 assert_not_contains 'rtk init -g --auto-patch'
 assert_absent "$home/.pi"
@@ -223,7 +223,7 @@ new_case 'list sem pi e rtk'
 without_tools
 run --list full claude-full
 assert_status 0
-assert_contains 'pi não encontrado no PATH'
+assert_not_contains 'pi não encontrado no PATH'
 assert_contains 'rtk não encontrado no PATH'
 
 new_case 'list claude'
@@ -457,7 +457,7 @@ assert_absent "$home/.ai-docs"
 assert_absent "$home/.codex/AGENTS.md"
 assert_absent "$home/.gemini/GEMINI.md"
 assert_exists "$share/zion-subagents/file"
-assert_file_contains "$CALLS" 'pi install npm:pi-agy-acp@0.2.9'
+assert_file_lacks "$CALLS" 'pi install'
 assert_file_contains "$CALLS" 'rtk init -g --agent pi --auto-patch'
 assert_file_lacks "$CALLS" 'rtk init -g --auto-patch'
 assert_absent "$home/.claude"
@@ -466,21 +466,11 @@ new_case 'install full sem pi e sem rtk'
 without_tools
 run --install full --yes
 assert_status 0
-assert_contains 'Aviso: pi não encontrado no PATH'
+assert_not_contains 'pi não encontrado no PATH'
 assert_contains 'Instalação concluída'
 assert_link "$home/.pi/agent/AGENTS.md" "$repo/AGENTS.md"
 assert_file_lacks "$CALLS" 'pi '
 assert_file_lacks "$CALLS" 'rtk '
-
-new_case 'install full pi falha'
-mkdir -p "$root/failing"
-printf '#!/bin/sh\nexit 1\n' > "$root/failing/pi"
-chmod +x "$root/failing/pi"
-PATH="$root/failing:$basic"
-export PATH
-run --install full --yes
-assert_status 0
-assert_contains 'Aviso: falha ao instalar npm:pi-agy-acp@0.2.9'
 
 new_case 'install claude-full'
 seed_foreign "$home/.claude/skills"
@@ -515,7 +505,7 @@ run --install --claude --yes
 assert_status 0
 assert_link "$home/.pi/agent/AGENTS.md" "$repo/AGENTS.md"
 assert_link "$home/.claude/CLAUDE.md" "$repo/AGENTS.md"
-assert_file_contains "$CALLS" 'pi install npm:pi-agy-acp@0.2.9'
+assert_file_lacks "$CALLS" 'pi install'
 assert_file_contains "$CALLS" 'rtk init -g --agent pi --auto-patch'
 assert_file_contains "$CALLS" 'rtk init -g --auto-patch'
 

@@ -38,7 +38,7 @@ sh setup.sh --install --claude           # apelido de: full claude-full
 
 | Alvo | Instala |
 |---|---|
-| `full` | Pi completo: skills, `AGENTS.md`, extensão zion-subagents, agentes, rtk e o pacote `pi-agy-acp` (precisa do `pi` no PATH; sem ele, avisa e segue) |
+| `full` | Pi completo: skills, `AGENTS.md`, extensão zion-subagents, agentes e rtk |
 | `claude` | Skills em `~/.claude/skills` |
 | `codex` | Skills em `~/.agents/skills` |
 | `agy` | Skills em `~/.gemini/antigravity/skills` |
@@ -51,7 +51,7 @@ O `--install`:
 1. no `full`, apaga instalações antigas (ai-docs e AI Forge); em todos os alvos, nas pastas de skills escolhidas, remove links simbólicos de terceiros e move itens reais (pastas e arquivos, inclusive `zion-*` antigos) para `<nome>.backup-<data>`, sem apagar nada real; preserva `ai-memory-*`, `herdr-board`, itens iniciados por ponto e entradas `*.backup-*`. `~/.agents/skills` é compartilhada entre agentes, então o alvo `codex` mexe nela para todos que a usam;
 2. clona, em commits fixados, o [Impeccable](https://github.com/pbakaus/impeccable) e, no `full`, a extensão [zion-subagents](https://github.com/ze-fernando/zion-subagents) em `~/.local/share/zion`;
 3. linka as skills (e, conforme o alvo, agentes, extensão e `AGENTS.md`);
-4. configura o [rtk](https://github.com/rtk-ai/rtk) no `full` e no `claude-full`, e instala `npm:pi-agy-acp@0.2.9` no `full`.
+4. configura o [rtk](https://github.com/rtk-ai/rtk) no `full` e no `claude-full`.
 
 Nenhuma remoção ocorre fora de `$HOME` real, e se a limpeza listar um caminho recusado nada é apagado. As variáveis `ZION_IMPECCABLE_*` e `ZION_SUBAGENTS_*` só valem com `ZION_SETUP_TEST=1`. O OpenCode não é mais apagado. Claude Code, Codex e Pi continuam instalados com suas configurações. Testes: `sh tests/setup.test.sh`.
 

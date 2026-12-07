@@ -19,8 +19,6 @@ if [ "${ZION_SETUP_TEST:-}" = 1 ]; then
 fi
 impeccable_dir="$zion_share/impeccable"
 subagents_dir="$zion_share/zion-subagents"
-pi_acp_version=0.2.9
-pi_acp_package="npm:pi-agy-acp@$pi_acp_version"
 tab=$(printf '\t')
 
 mode=
@@ -33,7 +31,7 @@ print_usage() {
     '     sh setup.sh --backup [--yes]' \
     '' \
     'Alvos (sem alvos, um menu é exibido):' \
-    '  full         Pi completo: skills, AGENTS.md, extensão, agentes, rtk e pi-agy-acp' \
+    '  full         Pi completo: skills, AGENTS.md, extensão, agentes e rtk' \
     '  claude       skills em ~/.claude/skills' \
     '  codex        skills em ~/.agents/skills' \
     '  agy          skills em ~/.gemini/antigravity/skills' \
@@ -269,14 +267,6 @@ print_plan() {
   if has_target full; then printf '  %s@%s -> %s\n' "$subagents_repository" "$subagents_commit" "$subagents_dir"; fi
   printf '\n%s\n' 'Será linkado:'
   list_links | while IFS="$tab" read -r link target; do printf '  %s -> %s\n' "$link" "$target"; done
-  if has_target full; then
-    printf '\n%s\n' 'Pacote Pi:'
-    if command -v pi >/dev/null 2>&1; then
-      printf '  pi install %s\n' "$pi_acp_package"
-    else
-      printf '  pi não encontrado no PATH; instale-o e rode o setup de novo para instalar %s.\n' "$pi_acp_package"
-    fi
-  fi
   if has_target full || has_target claude-full; then
     printf '\n%s\n' 'rtk:'
     if command -v rtk >/dev/null 2>&1; then
@@ -424,15 +414,6 @@ report_impeccable_fallbacks() {
   done
 }
 
-install_pi_package() {
-  if ! command -v pi >/dev/null 2>&1; then
-    printf 'Aviso: pi não encontrado no PATH; %s não foi instalado.\n' "$pi_acp_package" >&2
-    return 0
-  fi
-  printf '\n%s\n' 'Instalando pacote Pi:'
-  pi install "$pi_acp_package" || printf 'Aviso: falha ao instalar %s.\n' "$pi_acp_package" >&2
-}
-
 configure_rtk() {
   has_target full || has_target claude-full || return 0
   if ! command -v rtk >/dev/null 2>&1; then return 0; fi
@@ -479,7 +460,6 @@ install() {
   done
   printf '\n%s\n' 'Linkando:'
   list_links | while IFS="$tab" read -r link target; do link_entry "$link" "$target"; done
-  if has_target full; then install_pi_package; fi
   configure_rtk
   printf '\n%s\n' 'Instalação concluída. Reinicie os agentes configurados para recarregar.'
 }

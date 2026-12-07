@@ -1,6 +1,6 @@
 # Ferramentas e memória dos agentes
 
-O zion-ai instala por alvos (`full`, `claude`, `codex`, `agy`, `opencode`, `copilot`, `claude-full`). O `full` configura o Pi com skills, agentes, extensão e o pacote `pi-agy-acp`; os demais alvos recebem só skills, e o `claude-full` acrescenta agentes e `CLAUDE.md`. Sem alvos, `setup.sh` abre um menu.
+O zion-ai instala por alvos (`full`, `claude`, `codex`, `agy`, `opencode`, `copilot`, `claude-full`). O `full` configura o Pi com skills, agentes e extensão; os demais alvos recebem só skills, e o `claude-full` acrescenta agentes e `CLAUDE.md`. Sem alvos, `setup.sh` abre um menu.
 
 ## Subagentes no Pi
 
