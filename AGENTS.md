@@ -62,6 +62,7 @@ Siga `docs/models.md`. O nível topo (Astra, Fable, Carbon) nunca é usado sem p
 ## Git
 
 - No repositório `zion-ai`, mantenha apenas a branch `main` e trabalhe diretamente nela. Nos demais repositórios, confira a branch antes da primeira alteração. Se estiver em `main` ou com HEAD destacado, crie e selecione uma branch de tarefa antes de editar ou fazer commit.
+- Não crie `git worktree` nem clones paralelos do repositório. Para criar ou trocar de branch, use `rtk git switch -c <branch>` ou `rtk git switch <branch>` na pasta do próprio repositório. Se o usuário pedir uma worktree explicitamente, crie-a em `.worktrees/` dentro do repositório e remova-a (`git worktree remove`) assim que a branch for mergeada ou abandonada.
 - Para atualizar preservando alterações locais, use `rtk git pull --ff-only --no-autostash`. Se as branches divergirem ou houver risco de sobrescrita, pare, explique o bloqueio e aguarde a decisão do usuário antes de fazer rebase, merge ou stash.
 - Antes de push, abertura de PR ou merge, pergunte caso o usuário ainda não tenha solicitado a operação. Um pedido como “sobe e abre PR” já autoriza o push e a abertura do PR. O merge exige pedido ou confirmação própria.
 - Faça commits quando solicitados pelo usuário. Siga `docs/guia-commits.md`.
